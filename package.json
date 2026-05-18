@@ -1,0 +1,9 @@
+{
+  "name": "the-intelligent-bistro",
+  "private": true,
+  "scripts": {
+    "backend": "npm --prefix backend start",
+    "mobile": "npm --prefix mobile start",
+    "backend:dev": "npm --prefix backend run dev"
+  }
+}
