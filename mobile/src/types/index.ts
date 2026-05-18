@@ -11,6 +11,7 @@ export type MenuItem = {
   price: number;
   category: string;
   tags: string[];
+  imageUrl?: string;
   variants?: MenuVariant[];
 };
 

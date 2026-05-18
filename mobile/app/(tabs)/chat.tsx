@@ -14,6 +14,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import { API_BASE_URL, sendChatMessage } from '../../src/api/client';
 import { ChatBubble } from '../../src/components/ChatBubble';
+import { ScreenHeader } from '../../src/components/ScreenHeader';
 import { VoiceMicButton } from '../../src/components/VoiceMicButton';
 import { WebSpeechBridge } from '../../src/components/WebSpeechBridge';
 import { useVoiceInput } from '../../src/hooks/useVoiceInput';
@@ -31,7 +32,7 @@ const SUGGESTIONS = [
 const WELCOME: ChatMessage = {
   id: 'welcome',
   role: 'assistant',
-  text: "Hi! I'm your bistro assistant. Tap the microphone and say your order, or type below — e.g. “Add two spicy chicken sandwiches and a large water.”",
+  text: "Welcome. I'm your bistro concierge — tap the microphone or type below to place your order.",
   timestamp: Date.now(),
 };
 
@@ -118,7 +119,7 @@ export default function ChatScreen() {
   });
 
   return (
-    <SafeAreaView className="flex-1 bg-bistro-cream" edges={['top']}>
+    <SafeAreaView className="flex-1 bg-bistro-ivory" edges={['top']}>
       <WebSpeechBridge
         active={webSpeechActive}
         onInterim={onWebSpeechInterim}
@@ -126,12 +127,11 @@ export default function ChatScreen() {
         onError={onWebSpeechError}
         onEnd={onWebSpeechEnd}
       />
-      <View className="border-b border-bistro-sand px-5 pb-3 pt-2">
-        <Text className="font-display text-3xl font-bold text-bistro-espresso">Assistant</Text>
-        <Text className="mt-1 text-sm text-bistro-cocoa">
-          Voice or text ordering · {itemCount} items in cart
-        </Text>
-      </View>
+      <ScreenHeader
+        eyebrow="Concierge"
+        title="Assistant"
+        subtitle={`Voice or text · ${itemCount} item${itemCount === 1 ? '' : 's'} in cart`}
+      />
 
       <KeyboardAvoidingView
         className="flex-1"
@@ -140,7 +140,7 @@ export default function ChatScreen() {
       >
         <ScrollView
           ref={scrollRef}
-          className="flex-1 px-4 pt-4"
+          className="flex-1 px-4 pt-2"
           contentContainerStyle={{ paddingBottom: 12 }}
           onContentSizeChange={() => scrollRef.current?.scrollToEnd({ animated: true })}
         >
@@ -148,23 +148,26 @@ export default function ChatScreen() {
             <ChatBubble key={m.id} message={m} />
           ))}
           {sending && (
-            <View className="mb-3 self-start rounded-2xl border border-bistro-sand bg-white px-4 py-3">
-              <ActivityIndicator color="#C45C3E" />
+            <View className="mb-4 flex-row items-center self-start rounded-3xl border border-bistro-sand/80 bg-bistro-card px-4 py-3 shadow-soft">
+              <ActivityIndicator color="#B55233" size="small" />
+              <Text className="ml-3 text-sm text-bistro-muted">Thinking…</Text>
             </View>
           )}
 
           {messages.length <= 1 && (
-            <View className="mt-2">
-              <Text className="mb-2 text-xs font-semibold uppercase tracking-wide text-bistro-cocoa/70">
-                Try saying or tapping
+            <View className="mt-2 rounded-3xl border border-bistro-sand/60 bg-bistro-cream/50 p-4">
+              <Text className="mb-3 text-[11px] font-bold uppercase tracking-[1.5px] text-bistro-muted">
+                Quick orders
               </Text>
               {SUGGESTIONS.map((s) => (
                 <Pressable
                   key={s}
                   onPress={() => send(s)}
-                  className="mb-2 rounded-xl border border-bistro-sand bg-white px-3 py-2.5 active:bg-bistro-sand/40"
+                  className="mb-2 flex-row items-center rounded-2xl border border-bistro-sand/70 bg-bistro-surface px-4 py-3 shadow-soft active:bg-bistro-cream"
                 >
-                  <Text className="text-sm text-bistro-cocoa">{s}</Text>
+                  <Ionicons name="chatbubble-ellipses-outline" size={16} color="#B55233" />
+                  <Text className="ml-3 flex-1 text-[13px] leading-5 text-bistro-cocoa">{s}</Text>
+                  <Ionicons name="chevron-forward" size={16} color="#D9CBB5" />
                 </Pressable>
               ))}
             </View>
@@ -172,49 +175,51 @@ export default function ChatScreen() {
         </ScrollView>
 
         {listening && (
-          <View className="mx-4 mb-2 flex-row items-center rounded-xl bg-bistro-terracotta/15 px-4 py-2">
-            <View className="mr-2 h-2 w-2 rounded-full bg-bistro-terracotta" />
+          <View className="mx-4 mb-2 flex-row items-center rounded-2xl border border-bistro-terracotta/20 bg-bistro-terracotta/10 px-4 py-3">
+            <View className="mr-3 h-2.5 w-2.5 rounded-full bg-bistro-terracotta" />
             <Text className="flex-1 text-sm font-medium text-bistro-espresso">
               {transcribing
                 ? 'Transcribing your order…'
                 : isExpoGoVoice
-                  ? 'Listening… speak your order clearly, then pause.'
-                  : 'Listening… speak your order, then pause or tap the mic to stop.'}
+                  ? 'Listening… speak clearly, then pause.'
+                  : 'Listening… speak your order, then pause or tap mic.'}
             </Text>
           </View>
         )}
 
-        <View className="border-t border-bistro-sand bg-white px-4 py-3">
-          <View className="flex-row items-end gap-2">
+        <View className="border-t border-bistro-sand/50 bg-bistro-surface px-4 pb-4 pt-3 shadow-lift">
+          <View className="flex-row items-end gap-2.5">
             <VoiceMicButton
               listening={listening}
               disabled={sending || transcribing}
               onPress={toggleListening}
             />
-            <TextInput
-              value={input}
-              onChangeText={setInput}
-              placeholder={listening ? 'Listening…' : 'Type or use the mic…'}
-              placeholderTextColor="#5C3D2E99"
-              multiline
-              maxLength={500}
-              className="max-h-28 min-h-[44px] flex-1 rounded-2xl border border-bistro-sand bg-bistro-cream px-4 py-3 text-base text-bistro-espresso"
-              onSubmitEditing={() => send(input)}
-              editable={!sending && !listening}
-            />
+            <View className="min-h-[52px] flex-1 justify-center rounded-2xl border border-bistro-sand/80 bg-bistro-ivory px-4 py-2">
+              <TextInput
+                value={input}
+                onChangeText={setInput}
+                placeholder={listening ? 'Listening…' : 'Message the concierge…'}
+                placeholderTextColor="#7A6558"
+                multiline
+                maxLength={500}
+                className="max-h-24 text-[15px] leading-5 text-bistro-espresso"
+                onSubmitEditing={() => send(input)}
+                editable={!sending && !listening}
+              />
+            </View>
             <Pressable
               onPress={() => send(input)}
               disabled={!input.trim() || sending || listening}
-              className={`h-12 w-12 items-center justify-center rounded-full ${
+              className={`h-[52px] w-[52px] items-center justify-center rounded-full shadow-soft ${
                 input.trim() && !sending && !listening
                   ? 'bg-bistro-espresso'
                   : 'bg-bistro-sand'
               }`}
             >
               <Ionicons
-                name="send"
-                size={20}
-                color={input.trim() && !sending && !listening ? '#fff' : '#5C3D2E'}
+                name="arrow-up"
+                size={22}
+                color={input.trim() && !sending && !listening ? '#FAF7F2' : '#7A6558'}
               />
             </Pressable>
           </View>

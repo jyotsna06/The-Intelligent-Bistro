@@ -14,7 +14,7 @@
     "splash": {
       "image": "./assets/splash-icon.png",
       "resizeMode": "contain",
-      "backgroundColor": "#F7F2EA"
+      "backgroundColor": "#FAF7F2"
     },
     "plugins": [
       "expo-router",

@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   ActivityIndicator,
+  Pressable,
   RefreshControl,
   ScrollView,
   Text,
@@ -10,7 +11,9 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { API_BASE_URL, fetchMenu } from '../../src/api/client';
+import { BistroLogo } from '../../src/components/BistroLogo';
 import { MenuItemCard } from '../../src/components/MenuItemCard';
+import { ScreenHeader } from '../../src/components/ScreenHeader';
 import { useCartStore } from '../../src/store/cartStore';
 import type { MenuItem } from '../../src/types';
 
@@ -70,46 +73,57 @@ export default function MenuScreen() {
   }, [filtered]);
 
   return (
-    <SafeAreaView className="flex-1 bg-bistro-cream" edges={['top']}>
-      <View className="px-5 pb-2 pt-2">
-        <Text className="font-display text-3xl font-bold text-bistro-espresso">
-          The Intelligent Bistro
-        </Text>
-        <Text className="mt-1 text-base text-bistro-cocoa">
-          Seasonal plates · Craft drinks · AI ordering
-        </Text>
+    <SafeAreaView className="flex-1 bg-bistro-ivory" edges={['top']}>
+      <ScreenHeader
+        eyebrow="The Intelligent Bistro"
+        title="Today's Menu"
+        subtitle="Seasonal plates · craft drinks · AI ordering"
+        right={<BistroLogo />}
+      />
 
-        <View className="mt-4 flex-row items-center rounded-xl border border-bistro-sand bg-white px-3">
-          <Ionicons name="search" size={20} color="#5C3D2E" />
+      <View className="px-5 pb-2 pt-3">
+        <View className="flex-row items-center rounded-2xl border border-bistro-sand/80 bg-bistro-surface px-4 shadow-soft">
+          <Ionicons name="search-outline" size={20} color="#7A6558" />
           <TextInput
             value={query}
             onChangeText={setQuery}
-            placeholder="Search menu..."
-            placeholderTextColor="#5C3D2E99"
-            className="ml-2 flex-1 py-3 text-base text-bistro-espresso"
+            placeholder="Search dishes, drinks…"
+            placeholderTextColor="#7A6558"
+            className="ml-3 flex-1 py-3.5 text-[15px] text-bistro-espresso"
           />
+          {query.length > 0 && (
+            <Pressable onPress={() => setQuery('')} hitSlop={8}>
+              <Ionicons name="close-circle" size={20} color="#D9CBB5" />
+            </Pressable>
+          )}
         </View>
 
         <ScrollView
           horizontal
           showsHorizontalScrollIndicator={false}
-          className="mt-3"
-          contentContainerStyle={{ gap: 8 }}
+          className="mt-4"
+          contentContainerStyle={{ gap: 8, paddingRight: 8 }}
         >
           {categories.map((cat) => {
             const active = category === cat;
             return (
-              <Text
+              <Pressable
                 key={cat}
                 onPress={() => setCategory(cat)}
-                className={`rounded-full px-4 py-2 text-sm font-semibold ${
+                className={`rounded-full px-4 py-2.5 ${
                   active
-                    ? 'bg-bistro-espresso text-bistro-cream'
-                    : 'bg-bistro-sand/70 text-bistro-cocoa'
+                    ? 'bg-bistro-espresso shadow-soft'
+                    : 'border border-bistro-sand bg-bistro-surface'
                 }`}
               >
-                {cat}
-              </Text>
+                <Text
+                  className={`text-[13px] font-semibold ${
+                    active ? 'text-bistro-ivory' : 'text-bistro-cocoa'
+                  }`}
+                >
+                  {cat}
+                </Text>
+              </Pressable>
             );
           })}
         </ScrollView>
@@ -117,38 +131,51 @@ export default function MenuScreen() {
 
       {loading ? (
         <View className="flex-1 items-center justify-center">
-          <ActivityIndicator size="large" color="#C45C3E" />
+          <ActivityIndicator size="large" color="#B55233" />
+          <Text className="mt-4 text-sm text-bistro-muted">Preparing your menu…</Text>
         </View>
       ) : error ? (
         <View className="flex-1 items-center justify-center px-8">
-          <Ionicons name="cloud-offline-outline" size={48} color="#C45C3E" />
-          <Text className="mt-4 text-center text-base text-bistro-cocoa">{error}</Text>
-          <Text
+          <View className="mb-4 rounded-full bg-bistro-terracotta/10 p-5">
+            <Ionicons name="cloud-offline-outline" size={40} color="#B55233" />
+          </View>
+          <Text className="text-center text-base leading-6 text-bistro-cocoa">{error}</Text>
+          <Pressable
             onPress={() => {
               setLoading(true);
               load();
             }}
-            className="mt-4 text-base font-semibold text-bistro-terracotta"
+            className="mt-6 rounded-2xl bg-bistro-terracotta px-8 py-3.5 shadow-soft active:opacity-90"
           >
-            Try again
-          </Text>
+            <Text className="text-[15px] font-bold text-bistro-ivory">Try again</Text>
+          </Pressable>
         </View>
       ) : (
         <ScrollView
           className="flex-1 px-5"
           refreshControl={<RefreshControl refreshing={loading} onRefresh={load} />}
-          contentContainerStyle={{ paddingBottom: 24 }}
+          contentContainerStyle={{ paddingBottom: 28 }}
         >
           {grouped.map(([cat, catItems]) => (
-            <View key={cat} className="mb-2">
-              <Text className="mb-3 mt-4 text-xs font-bold uppercase tracking-widest text-bistro-cocoa/70">
-                {cat}
-              </Text>
+            <View key={cat} className="mb-1">
+              <View className="mb-3 mt-5 flex-row items-center">
+                <View className="mr-3 h-px flex-1 bg-bistro-sand" />
+                <Text className="text-[11px] font-bold uppercase tracking-[2px] text-bistro-muted">
+                  {cat}
+                </Text>
+                <View className="ml-3 h-px flex-1 bg-bistro-sand" />
+              </View>
               {catItems.map((item) => (
                 <MenuItemCard key={item.id} item={item} />
               ))}
             </View>
           ))}
+          {filtered.length === 0 && (
+            <View className="items-center py-16">
+              <Ionicons name="search-outline" size={40} color="#D9CBB5" />
+              <Text className="mt-3 text-base text-bistro-muted">No dishes match your search</Text>
+            </View>
+          )}
         </ScrollView>
       )}
     </SafeAreaView>

@@ -1,4 +1,4 @@
-/** @typedef {{ id: string; name: string; description: string; price: number; category: string; tags: string[]; variants?: { id: string; label: string; priceModifier: number }[] }} MenuItem */
+/** @typedef {{ id: string; name: string; description: string; price: number; category: string; tags: string[]; imageUrl: string; variants?: { id: string; label: string; priceModifier: number }[] }} MenuItem */
 
 /** @type {MenuItem[]} */
 const menu = [
@@ -9,6 +9,8 @@ const menu = [
     price: 12.5,
     category: 'Mains',
     tags: ['spicy', 'chicken', 'sandwich', 'popular'],
+    imageUrl:
+      'https://images.pexels.com/photos/1633578/pexels-photo-1633578.jpeg?auto=compress&cs=tinysrgb&w=480&h=480&fit=crop',
   },
   {
     id: 'classic-burger',
@@ -17,6 +19,8 @@ const menu = [
     price: 14.0,
     category: 'Mains',
     tags: ['burger', 'beef', 'popular'],
+    imageUrl:
+      'https://images.pexels.com/photos/70497/pexels-photo-70497.jpeg?auto=compress&cs=tinysrgb&w=480&h=480&fit=crop',
   },
   {
     id: 'margherita-flatbread',
@@ -25,6 +29,8 @@ const menu = [
     price: 11.0,
     category: 'Mains',
     tags: ['vegetarian', 'pizza', 'flatbread'],
+    imageUrl:
+      'https://images.pexels.com/photos/1146760/pexels-photo-1146760.jpeg?auto=compress&cs=tinysrgb&w=480&h=480&fit=crop',
   },
   {
     id: 'caesar-salad',
@@ -33,9 +39,9 @@ const menu = [
     price: 9.5,
     category: 'Starters',
     tags: ['salad', 'starter'],
-    variants: [
-      { id: 'chicken', label: 'Add grilled chicken', priceModifier: 4 },
-    ],
+    imageUrl:
+      'https://images.pexels.com/photos/1213710/pexels-photo-1213710.jpeg?auto=compress&cs=tinysrgb&w=480&h=480&fit=crop',
+    variants: [{ id: 'chicken', label: 'Add grilled chicken', priceModifier: 4 }],
   },
   {
     id: 'truffle-fries',
@@ -44,6 +50,8 @@ const menu = [
     price: 7.5,
     category: 'Sides',
     tags: ['fries', 'side', 'truffle'],
+    imageUrl:
+      'https://images.pexels.com/photos/1893556/pexels-photo-1893556.jpeg?auto=compress&cs=tinysrgb&w=480&h=480&fit=crop',
   },
   {
     id: 'water',
@@ -52,6 +60,8 @@ const menu = [
     price: 2.5,
     category: 'Drinks',
     tags: ['water', 'drink'],
+    imageUrl:
+      'https://images.pexels.com/photos/416528/pexels-photo-416528.jpeg?auto=compress&cs=tinysrgb&w=480&h=480&fit=crop',
     variants: [
       { id: 'small', label: 'Small', priceModifier: 0 },
       { id: 'large', label: 'Large', priceModifier: 1 },
@@ -64,6 +74,8 @@ const menu = [
     price: 4.0,
     category: 'Drinks',
     tags: ['lemonade', 'drink'],
+    imageUrl:
+      'https://images.unsplash.com/photo-1690983319841-ef2559d164b5?w=480&h=480&fit=crop&q=80',
     variants: [
       { id: 'small', label: 'Small', priceModifier: 0 },
       { id: 'large', label: 'Large', priceModifier: 1.5 },
@@ -76,6 +88,8 @@ const menu = [
     price: 4.5,
     category: 'Drinks',
     tags: ['coffee', 'drink', 'caffeine'],
+    imageUrl:
+      'https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5?w=480&h=480&fit=crop&q=80',
   },
   {
     id: 'chocolate-lava-cake',
@@ -84,6 +98,8 @@ const menu = [
     price: 8.0,
     category: 'Desserts',
     tags: ['dessert', 'chocolate', 'cake'],
+    imageUrl:
+      'https://images.unsplash.com/photo-1673551490812-eaee2e9bf0ef?w=480&h=480&fit=crop&q=80',
   },
 ];
 
