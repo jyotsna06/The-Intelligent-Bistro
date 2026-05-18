@@ -4,6 +4,7 @@ import { Image } from 'expo-image';
 import { Ionicons } from '@expo/vector-icons';
 import type { MenuItem } from '../types';
 import { getMenuImageUrl, MENU_IMAGE_FALLBACK } from '../constants/menuImages';
+import { SelectableChip } from './SelectableChip';
 import { useCartStore } from '../store/cartStore';
 
 type Props = {
@@ -72,28 +73,15 @@ export function MenuItemCard({ item }: Props) {
 
       {item.variants && item.variants.length > 0 && (
         <View className="flex-row flex-wrap gap-2 border-t border-bistro-sand/40 px-3 pb-1 pt-3">
-          {item.variants.map((v) => {
-            const active = variantId === v.id;
-            return (
-              <Pressable
-                key={v.id}
-                onPress={() => setVariantId(v.id)}
-                className={`rounded-full px-3.5 py-2 ${
-                  active
-                    ? 'bg-bistro-espresso'
-                    : 'border border-bistro-sand bg-bistro-surface'
-                }`}
-              >
-                <Text
-                  className={`text-xs font-semibold ${
-                    active ? 'text-bistro-ivory' : 'text-bistro-cocoa'
-                  }`}
-                >
-                  {v.label}
-                </Text>
-              </Pressable>
-            );
-          })}
+          {item.variants.map((v) => (
+            <SelectableChip
+              key={v.id}
+              label={v.label}
+              active={variantId === v.id}
+              onPress={() => setVariantId(v.id)}
+              size="sm"
+            />
+          ))}
         </View>
       )}
 

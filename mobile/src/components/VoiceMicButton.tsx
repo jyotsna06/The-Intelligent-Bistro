@@ -1,4 +1,4 @@
-import { Pressable, View } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 
 type Props = {
@@ -13,15 +13,13 @@ export function VoiceMicButton({ listening, disabled, onPress }: Props) {
       onPress={onPress}
       disabled={disabled}
       accessibilityLabel={listening ? 'Stop listening' : 'Start voice order'}
-      className={`h-[52px] w-[52px] items-center justify-center rounded-full shadow-soft ${
-        listening
-          ? 'bg-bistro-terracotta'
-          : 'border-2 border-bistro-terracotta/30 bg-bistro-surface'
-      } ${disabled ? 'opacity-40' : ''}`}
+      style={[
+        styles.button,
+        listening ? styles.listening : styles.idle,
+        disabled && styles.dimmed,
+      ]}
     >
-      {listening && (
-        <View className="absolute h-[60px] w-[60px] rounded-full border-2 border-bistro-terracotta/25" />
-      )}
+      {listening && <View style={styles.pulseRing} />}
       <Ionicons
         name={listening ? 'stop' : 'mic'}
         size={24}
@@ -30,3 +28,37 @@ export function VoiceMicButton({ listening, disabled, onPress }: Props) {
     </Pressable>
   );
 }
+
+const styles = StyleSheet.create({
+  button: {
+    width: 52,
+    height: 52,
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderRadius: 26,
+    shadowColor: '#1C1008',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.06,
+    shadowRadius: 12,
+    elevation: 2,
+  },
+  listening: {
+    backgroundColor: '#B55233',
+  },
+  idle: {
+    backgroundColor: '#FFFFFF',
+    borderWidth: 2,
+    borderColor: 'rgba(181, 82, 51, 0.3)',
+  },
+  dimmed: {
+    opacity: 0.4,
+  },
+  pulseRing: {
+    position: 'absolute',
+    width: 60,
+    height: 60,
+    borderRadius: 30,
+    borderWidth: 2,
+    borderColor: 'rgba(181, 82, 51, 0.25)',
+  },
+});

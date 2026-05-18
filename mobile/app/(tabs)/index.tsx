@@ -14,6 +14,7 @@ import { API_BASE_URL, fetchMenu } from '../../src/api/client';
 import { BistroLogo } from '../../src/components/BistroLogo';
 import { MenuItemCard } from '../../src/components/MenuItemCard';
 import { ScreenHeader } from '../../src/components/ScreenHeader';
+import { SelectableChip } from '../../src/components/SelectableChip';
 import { useCartStore } from '../../src/store/cartStore';
 import type { MenuItem } from '../../src/types';
 
@@ -104,28 +105,14 @@ export default function MenuScreen() {
           className="mt-4"
           contentContainerStyle={{ gap: 8, paddingRight: 8 }}
         >
-          {categories.map((cat) => {
-            const active = category === cat;
-            return (
-              <Pressable
-                key={cat}
-                onPress={() => setCategory(cat)}
-                className={`rounded-full px-4 py-2.5 ${
-                  active
-                    ? 'bg-bistro-espresso shadow-soft'
-                    : 'border border-bistro-sand bg-bistro-surface'
-                }`}
-              >
-                <Text
-                  className={`text-[13px] font-semibold ${
-                    active ? 'text-bistro-ivory' : 'text-bistro-cocoa'
-                  }`}
-                >
-                  {cat}
-                </Text>
-              </Pressable>
-            );
-          })}
+          {categories.map((cat) => (
+            <SelectableChip
+              key={cat}
+              label={cat}
+              active={category === cat}
+              onPress={() => setCategory(cat)}
+            />
+          ))}
         </ScrollView>
       </View>
 

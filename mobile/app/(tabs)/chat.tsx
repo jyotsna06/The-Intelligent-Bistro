@@ -15,6 +15,7 @@ import { router } from 'expo-router';
 import { API_BASE_URL, sendChatMessage } from '../../src/api/client';
 import { ChatBubble } from '../../src/components/ChatBubble';
 import { ScreenHeader } from '../../src/components/ScreenHeader';
+import { IconCircleButton } from '../../src/components/IconCircleButton';
 import { VoiceMicButton } from '../../src/components/VoiceMicButton';
 import { WebSpeechBridge } from '../../src/components/WebSpeechBridge';
 import { useVoiceInput } from '../../src/hooks/useVoiceInput';
@@ -207,21 +208,12 @@ export default function ChatScreen() {
                 editable={!sending && !listening}
               />
             </View>
-            <Pressable
+            <IconCircleButton
+              icon="arrow-up"
               onPress={() => send(input)}
               disabled={!input.trim() || sending || listening}
-              className={`h-[52px] w-[52px] items-center justify-center rounded-full shadow-soft ${
-                input.trim() && !sending && !listening
-                  ? 'bg-bistro-espresso'
-                  : 'bg-bistro-sand'
-              }`}
-            >
-              <Ionicons
-                name="arrow-up"
-                size={22}
-                color={input.trim() && !sending && !listening ? '#FAF7F2' : '#7A6558'}
-              />
-            </Pressable>
+              active={Boolean(input.trim()) && !sending && !listening}
+            />
           </View>
         </View>
       </KeyboardAvoidingView>
