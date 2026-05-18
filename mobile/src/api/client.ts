@@ -1,6 +1,6 @@
 import Constants from 'expo-constants';
 import { Platform } from 'react-native';
-import type { CartAction, CartLine, MenuItem } from '../types';
+import type { CartAction, CartLine, MenuItem, PlaceOrderLineInput, PlacedOrder } from '../types';
 
 const API_PORT = 3001;
 
@@ -80,6 +80,38 @@ export async function transcribeAudio(uri: string): Promise<string> {
     throw new Error(data.message || data.error || 'Transcription failed');
   }
   return (data.text as string) || '';
+}
+
+export async function placeOrder(lines: PlaceOrderLineInput[]): Promise<PlacedOrder> {
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 12_000);
+
+  try {
+    const res = await fetch(`${API_BASE_URL}/api/orders`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ lines }),
+      signal: controller.signal,
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) {
+      const msg =
+        res.status === 404
+          ? 'Order API not found — restart the backend (npm start in backend/)'
+          : data.error || 'Failed to place order';
+      throw new Error(msg);
+    }
+    return data.order as PlacedOrder;
+  } finally {
+    clearTimeout(timeout);
+  }
+}
+
+export async function fetchOrder(orderId: string): Promise<PlacedOrder> {
+  const res = await fetch(`${API_BASE_URL}/api/orders/${encodeURIComponent(orderId)}`);
+  if (!res.ok) throw new Error('Order not found');
+  const data = await res.json();
+  return data.order as PlacedOrder;
 }
 
 export async function checkHealth(): Promise<boolean> {

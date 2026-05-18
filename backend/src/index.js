@@ -4,6 +4,7 @@ const cors = require('cors');
 const menuRouter = require('./routes/menu');
 const chatRouter = require('./routes/chat');
 const transcribeRouter = require('./routes/transcribe');
+const ordersRouter = require('./routes/orders');
 
 const app = express();
 const PORT = process.env.PORT || 3001;
@@ -19,6 +20,7 @@ app.get('/', (_req, res) => {
       health: 'GET /health',
       menu: 'GET /api/menu',
       chat: 'POST /api/chat',
+      orders: 'POST /api/orders',
     },
     hint: 'Open /health or /api/menu in the browser. Use the Expo app for ordering.',
   });
@@ -31,6 +33,7 @@ app.get('/health', (_req, res) => {
 app.use('/api/menu', menuRouter);
 app.use('/api/chat', chatRouter);
 app.use('/api/transcribe', transcribeRouter);
+app.use('/api/orders', ordersRouter);
 
 app.listen(PORT, '0.0.0.0', () => {
   console.log(`Intelligent Bistro API listening on port ${PORT}`);

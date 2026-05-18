@@ -48,3 +48,31 @@ export type ChatMessage = {
   text: string;
   timestamp: number;
 };
+
+export type OrderLine = {
+  itemId: string;
+  name: string;
+  quantity: number;
+  unitPrice: number;
+  variantId?: string;
+  variantLabel?: string;
+  lineTotal: number;
+};
+
+export type PlacedOrder = {
+  orderId: string;
+  status: 'confirmed' | 'preparing' | 'ready';
+  createdAt: string;
+  lines: OrderLine[];
+  subtotal: number;
+  tax: number;
+  taxRate: number;
+  total: number;
+  estimatedReadyMinutes: number;
+};
+
+export type PlaceOrderLineInput = {
+  itemId: string;
+  quantity: number;
+  variantId?: string;
+};
